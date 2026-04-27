@@ -1,0 +1,39 @@
+{
+  "name": "safevault",
+  "version": "1.0.0",
+  "description": "A secure web application designed to manage sensitive data with comprehensive security measures",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "test": "mocha --exit",
+    "test:watch": "mocha --watch",
+    "dev": "nodemon src/app.js"
+  },
+  "keywords": [
+    "security",
+    "authentication",
+    "authorization",
+    "encryption",
+    "input-validation"
+  ],
+  "author": "Security Developer",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "bcryptjs": "^2.4.3",
+    "validator": "^13.9.0",
+    "helmet": "^7.0.0",
+    "express-rate-limit": "^6.7.0",
+    "dotenv": "^16.0.3",
+    "jsonwebtoken": "^9.0.0",
+    "express-session": "^1.17.3",
+    "connect-session-sqlite3": "^3.1.1"
+  },
+  "devDependencies": {
+    "mocha": "^10.2.0",
+    "chai": "^4.3.7",
+    "sinon": "^15.0.0",
+    "nodemon": "^2.0.20"
+  }
+}

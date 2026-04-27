@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeVault - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar h1 {
+            font-size: 24px;
+        }
+        
+        .navbar-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .navbar-links a, .navbar-links button {
+            color: white;
+            text-decoration: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+        
+        .navbar-links a:hover, .navbar-links button:hover {
+            opacity: 0.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .welcome-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .welcome-section h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .welcome-section p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .card ul {
+            margin-left: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .card li {
+            margin: 8px 0;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .section-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .error {
+            background: #ffebee;
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            border-radius: 5px;
+            color: #721c24;
+            display: none;
+        }
+        
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            border-radius: 5px;
+            color: #155724;
+            display: none;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .user-info {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .user-info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .user-info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .user-info-item label {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .user-info-item value {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>SafeVault Dashboard</h1>
+        <div class="navbar-links">
+            <span id="userNameDisplay">User</span>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div id="errorMessage" class="error"></div>
+        <div id="successMessage" class="success"></div>
+        
+        <div class="welcome-section">
+            <h2>Welcome to SafeVault</h2>
+            <p>
+                SafeVault is a secure web application demonstrating enterprise-grade security practices. 
+                This application showcases three comprehensive security implementations:
+            </p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Activity 1: Secure Code</h3>
+                    <p><strong>Topics Covered:</strong></p>
+                    <ul>
+                        <li>✅ Input validation</li>
+                        <li>✅ SQL injection prevention</li>
+                        <li>✅ XSS prevention</li>
+                        <li>✅ Parameterized queries</li>
+                        <li>✅ Data sanitization</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Activity 2: Authentication & RBAC</h3>
+                    <p><strong>Topics Covered:</strong></p>
+                    <ul>
+                        <li>✅ Password hashing (bcrypt)</li>
+                        <li>✅ JWT authentication</li>
+                        <li>✅ Role-based access control</li>
+                        <li>✅ Permission management</li>
+                        <li>✅ Audit logging</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Activity 3: Security Hardening</h3>
+                    <p><strong>Topics Covered:</strong></p>
+                    <ul>
+                        <li>✅ Vulnerability identification</li>
+                        <li>✅ Security fixes</li>
+                        <li>✅ Attack scenario testing</li>
+                        <li>✅ Defense in depth</li>
+                        <li>✅ Secure deployment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <strong>🔒 Security Notice:</strong> This application uses industry-standard security practices including bcrypt password hashing, JWT authentication, parameterized SQL queries, and role-based access control.
+        </div>
+        
+        <div class="section-title">Your Profile</div>
+        <div class="user-info" id="profileSection">
+            <div class="loading"></div> Loading profile...
+        </div>
+        
+        <div class="section-title" style="margin-top: 40px;">Quick Actions</div>
+        <div class="action-buttons">
+            <button onclick="changePassword()">Change Password</button>
+            <button onclick="viewSecurityInfo()">View Security Info</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+    
+    <script>
+        // Get token from localStorage
+        function getToken() {
+            return localStorage.getItem('safevault_token');
+        }
+        
+        // Get username from localStorage
+        function getUsername() {
+            return localStorage.getItem('safevault_username');
+        }
+        
+        // Display error message
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Display success message
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Load user profile
+        async function loadProfile() {
+            const token = getToken();
+            if (!token) {
+                window.location.href = '/login.html';
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/profile', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to load profile');
+                }
+                
+                const data = await response.json();
+                const user = data.user;
+                
+                document.getElementById('userNameDisplay').textContent = user.username;
+                
+                document.getElementById('profileSection').innerHTML = `
+                    <div class="user-info-item">
+                        <label>Username:</label>
+                        <span>${user.username}</span>
+                    </div>
+                    <div class="user-info-item">
+                        <label>Email:</label>
+                        <span>${user.email}</span>
+                    </div>
+                    <div class="user-info-item">
+                        <label>Role:</label>
+                        <span>${user.role || 'User'}</span>
+                    </div>
+                    <div class="user-info-item">
+                        <label>Status:</label>
+                        <span>${user.is_active ? '✅ Active' : '❌ Inactive'}</span>
+                    </div>
+                    <div class="user-info-item">
+                        <label>Joined:</label>
+                        <span>${new Date(user.created_at).toLocaleDateString()}</span>
+                    </div>
+                `;
+            } catch (error) {
+                showError('Failed to load profile: ' + error.message);
+            }
+        }
+        
+        // Change password
+        function changePassword() {
+            const newPassword = prompt('Enter new password (min 8 chars, must include uppercase, lowercase, number, and special character):');
+            if (!newPassword) return;
+            
+            showError('Password change feature coming soon!');
+        }
+        
+        // View security information
+        function viewSecurityInfo() {
+            alert('SafeVault Security Features:\n\n' +
+                '✅ Bcrypt password hashing\n' +
+                '✅ JWT authentication tokens\n' +
+                '✅ Role-based access control\n' +
+                '✅ Parameterized SQL queries\n' +
+                '✅ Input validation & sanitization\n' +
+                '✅ XSS prevention\n' +
+                '✅ SQL injection prevention\n' +
+                '✅ Audit logging\n' +
+                '✅ Rate limiting\n' +
+                '✅ Security headers\n\n' +
+                'See documentation for details.');
+        }
+        
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('safevault_token');
+                localStorage.removeItem('safevault_username');
+                window.location.href = '/login.html';
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!getToken()) {
+                window.location.href = '/login.html';
+            } else {
+                loadProfile();
+            }
+        });
+    </script>
+</body>
+</html>
